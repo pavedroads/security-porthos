@@ -9,7 +9,7 @@ import { StandIn } from "./stand-in-github.ts";
 
 export const digest = (letter: string): string => `sha256:${letter.repeat(64)}`;
 export const BASE = digest("f");
-/** The five apps as `org` lists them until their repositories get new names. */
+/** The five apps, each by its own name. */
 const APPS = ["ledger", "merchant-app", "payments", "payouts", "refunds"];
 /** Where the code of each app lies, by the name of today. */
 export const homes: Homes = new Map(APPS.map(app => [app, { repository: `product-${app === "merchant-app" ? "web" : "api"}-${app}` }]));

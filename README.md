@@ -15,7 +15,7 @@ It is for Security, who own it, and for every team that puts something live: wit
 
 Pave starts [`look.yml`](.github/workflows/look.yml) with `{app, image}`. Everybody can read the run, so it looks the same whatever comes out: same steps, same lines, same length of time. The short answer is locked with a key that `say` makes for this one run. The run does not say about which image Pave asked.
 
-`app` is the app by its own name, such as `payments`. Its repository is called otherwise. `repositories.yaml` of [`org`](https://github.com/pavedroads/org) says so, and nothing else does: `product-api-payments: checkout`. GitHub keeps an image under the name that the repository had when it was built. So Porthos looks for it under the name of today first, and then under each name that this repository had before (`namesOf` in [`specs`](https://github.com/pavedroads/specs)). It counts only when it was built in this repository: under one of its own names, and with its number at GitHub.
+`app` is the app by its own name, such as `payments`. Its repository is called otherwise. `repositories.yaml` of [`company-org`](https://github.com/pavedroads/company-org) says so, and nothing else does: `product-api-payments: checkout`. GitHub keeps an image under the name that the repository had when it was built. So Porthos looks for it under the name of today first, and then under each name that this repository had before (`namesOf` in [`company-specs`](https://github.com/pavedroads/company-specs)). It counts only when it was built in this repository: under one of its own names, and with its number at GitHub.
 
 Every day at 05:00 Pave starts it with nothing, and then Porthos looks at everything that runs, at every image that we may build on, and for keys in all our repositories with their whole history. That round signs nothing. It takes a "ready" back when something stands against it now, or when its image has left everything that runs, and it closes the findings that nothing has any more. At 06:37 GitHub's own clock should start a round too, for the day on which Pave is down. It stops at once when one of today has ended well. GitHub may start it hours late: the first one came on 25 December 2026 at 14:13.
 
@@ -29,7 +29,7 @@ More than half of the images that we run were made by others, such as Keycloak a
 - **It closes by itself,** when the image is mended or gone. When no flaw in it has a mend, there is no entry.
 - **An image that nobody could fetch or read is told too,** in one entry for all of them. It never counts as fine.
 
-When something can't be reached, or a job breaks off, Porthos says "not looked", for an image and for a repository. Security gets a finding when nobody could look into a repository. When `org` names two repositories for one app, it says "not looked" for each image of this app until the list is clear again, and goes on with all others.
+When something can't be reached, or a job breaks off, Porthos says "not looked", for an image and for a repository. Security gets a finding when nobody could look into a repository. When `company-org` names two repositories for one app, it says "not looked" for each image of this app until the list is clear again, and goes on with all others.
 
 What a stranger can still see: a "ready" is a public signature that names its run, and what stands in staging is public too. So whoever takes the digest from there sees whether it has a "ready". If it has none, although a run that began right after it has ended well, they can guess that Porthos said no. The run itself does not tell them, and they never see what Porthos found.
 
@@ -78,7 +78,7 @@ gh attestation verify oci://ghcr.io/pavedroads/<repository>@sha256:... --repo pa
 
 **An image that others made** has one open issue with the labels `finding` and `platform`, and never with `holds`. In the last lines `team` is `platform`, and `mends` says for each version what is mended where. Its digest stands there with 12 letters only, so nobody takes it for a no.
 
-**The address of our handbook** in each finding is read anew at every look: the word `handbook` in `words.js` of [`specs`](https://github.com/pavedroads/specs).
+**The address of our handbook** in each finding is read anew at every look: the word `handbook` in `words.js` of [`company-specs`](https://github.com/pavedroads/company-specs).
 
 **Both answers**, and "not looked", stand in the issue "What Porthos said last" (label `answers`). Its last lines are JSON: `{"refunds@9f2c61d4e07b": {"image", "answer": "ready" | "holds" | "not-looked", "why", "looked", "until", "ready"}}`. An app stands there by its own name. Each of our repositories has a line too, by the name that it has at GitHub today, such as `code/security-scanning`, and so has each image that others made: "looked" or "not-looked". When a repository gets a new name, its line and its findings go on under it.
 

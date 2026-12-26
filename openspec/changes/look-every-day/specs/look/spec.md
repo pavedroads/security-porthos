@@ -6,14 +6,14 @@ Porthos looks at one image when Pave asks, and every day at our code and at ever
 ## ADDED Requirements
 
 ### Requirement: First the proofs, then the look
-Before Porthos opens an image that should run, it SHALL check that its proofs (`specs/evidence`) are about exactly this image, and that whoever signed them counts today (`security-guardrails/rules`). Otherwise it SHALL open nothing, and tell Security.
+Before Porthos opens an image that should run, it SHALL check that its proofs (`company-specs/evidence`) are about exactly this image, and that whoever signed them counts today (`security-guardrails/rules`). Otherwise it SHALL open nothing, and tell Security.
 
 #### Scenario: Pushed by hand
 - **WHEN** somebody pushed an image by hand as `refunds`, and Pave asks for a look
 - **THEN** Porthos opens nothing, because nobody can prove where it comes from
 
 ### Requirement: An image of an app lies under the name of its repository
-An app has one name for good, such as `payments`, and its repository at GitHub is called `product-api-payments`. GitHub keeps each image under the name that the repository had when it was built. So Porthos SHALL look for an image of an app under the name that `org` gives its repository today, and then under each name that this repository had before. In everything that Porthos says, an app has its own name.
+An app has one name for good, such as `payments`, and its repository at GitHub is called `product-api-payments`. GitHub keeps each image under the name that the repository had when it was built. So Porthos SHALL look for an image of an app under the name that `company-org` gives its repository today, and then under each name that this repository had before. In everything that Porthos says, an app has its own name.
 
 #### Scenario: Built before the new name
 - **GIVEN** the repository of `payments` got its new name yesterday
@@ -21,7 +21,7 @@ An app has one name for good, such as `payments`, and its repository at GitHub i
 - **THEN** Porthos finds the first one under the old name and the second one under the new name, and opens both
 
 #### Scenario: The minute before the new name
-- **WHEN** `org` says the new name already, and GitHub does not know it yet
+- **WHEN** `company-org` says the new name already, and GitHub does not know it yet
 - **THEN** Porthos finds the image and its proofs under the old name, and Security hears of nothing
 
 ### Requirement: Only the repository of the app counts
@@ -41,7 +41,7 @@ Each proof of an image SHALL say that it was built in the repository of its app:
 - **THEN** Porthos opens nothing, because this repository has another number
 
 #### Scenario: Two repositories for one app
-- **WHEN** two changes of `org` meet, and `loyalty` stands there as `product-api-loyalty` and as `product-web-loyalty`
+- **WHEN** two changes of `company-org` meet, and `loyalty` stands there as `product-api-loyalty` and as `product-web-loyalty`
 - **THEN** nobody looks at an image of `loyalty` until the list is clear again, and Porthos goes on with every other app
 
 ### Requirement: On request, while staging runs

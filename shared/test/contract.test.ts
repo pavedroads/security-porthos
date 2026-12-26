@@ -1,4 +1,4 @@
-// What we share with others is written once, in `specs`. Our own readers have no package, because one of our two jobs may sign. So here they are held against the contract.
+// What we share with others is written once, in `company-specs`. Our own readers have no package, because one of our two jobs may sign. So here they are held against the contract.
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
@@ -52,7 +52,7 @@ test("a finding leads to the page of the handbook that opens today, and nobody h
   assert.equal(handbookIn(join(moved, "nothing-here")), HANDBOOK, "without the contract the last address that we knew");
   const world = new World(), one = answer("payouts", image, { flaws: [flaw({ since: "2026-11-01" })] });
   await world.say([one]);
-  assert.match(world.findings()[0]!.body, /What to do: https:\/\/pavedroads\.github\.io\/handbook\/rules\/sec-04\//);
+  assert.match(world.findings()[0]!.body, /What to do: https:\/\/pavedroads\.github\.io\/company-handbook\/rules\/sec-04\//);
   world.handbook = handbookIn(contract).replace(handbook, site);
   await world.say([one]);
   assert.match(world.findings()[0]!.body, /What to do: https:\/\/pavedroads\.dev\/rules\/sec-04\//, "the next look writes the new address into the findings that are there");
@@ -63,7 +63,7 @@ test("our readers read the lists of the example company", t => {
   cpSync(join(company, "security-guardrails"), guardrails, { recursive: true });
   const card = readFileSync(join(guardrails, "rules/sec-04.yaml"), "utf8");
   for (let n = 1; n <= 10; n++) if (![3, 4].includes(n)) writeFileSync(join(guardrails, `rules/sec-${String(n).padStart(2, "0")}.yaml`), card.replace("name: sec-04", `name: sec-${String(n).padStart(2, "0")}`).replace(/^limits:.*\n/m, ""));
-  const lists = readLists(guardrails, join(company, "platform-images"), join(company, "org"));
+  const lists = readLists(guardrails, join(company, "platform-images"), join(company, "company-org"));
   assert.deepEqual(lists.versions, { app: ["v1.0.0"], tool: ["v1.0.0"] });
   assert.deepEqual(lists.blocked, ["sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"]);
   assert.deepEqual(lists.days, { serious: 14, attacked: 0 });
@@ -94,7 +94,7 @@ test("nothing runs in our jobs but our own code and the words of the contract", 
   const needs = (file: string, seen = new Set<string>()): Set<string> => { if (!seen.has(file)) { seen.add(file); for (const [, next] of read(file).matchAll(/^import .*?"(\.[^"]+)";$/gm)) needs(join(dirname(file), next!), seen); } return seen; };
   assert.deepEqual([...needs("look/alone.ts")].flatMap(file => from(read(file))), []);
   const commit = (JSON.parse(read("package.json")) as { dependencies: { [name: string]: string } }).dependencies["@pavedroads/specs"]!.split("#")[1];
-  const fetched = [...read(".github/workflows/look.yml").matchAll(/repository: pavedroads\/specs, ref: (\S+), path: (\S+),/g)].map(([, ref, path]) => `${path} ${ref}`);
-  assert.deepEqual(fetched, [...Array(3).fill(`node_modules/@pavedroads/specs ${commit}`), "specs main"], "the workflow takes the commit that package.json names, and reads only one word of the newest one");
+  const fetched = [...read(".github/workflows/look.yml").matchAll(/repository: pavedroads\/company-specs, ref: (\S+), path: (\S+),/g)].map(([, ref, path]) => `${path} ${ref}`);
+  assert.deepEqual(fetched, [...Array(3).fill(`node_modules/@pavedroads/specs ${commit}`), "company-specs main"], "the workflow takes the commit that package.json names, and reads only one word of the newest one");
   assert.doesNotMatch(read(".github/workflows/look.yml"), /npm (ci|install)|npx/);
 });

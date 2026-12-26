@@ -45,7 +45,7 @@ test("Pushed by hand", async () => {
   assert.equal(await why("refunds", signedBy("v1.3.0", { ref: "refs/heads/try" })), "build-record", "built from a branch");
   assert.equal(await why("refunds", signedBy("v1.3.0", { owner: "1" })), "build-record", "somebody else who took our name");
   assert.equal(await why("nobody/knows", []), "name");
-  assert.equal(await why("handbook", signedBy("v1.3.0", { name: "handbook", repository: "pavedroads/handbook" })), "name", "a repository that builds no image");
+  assert.equal(await why("company-handbook", signedBy("v1.3.0", { name: "company-handbook", repository: "pavedroads/company-handbook" })), "name", "a repository that builds no image");
 });
 
 /** What the shared build signs in this repository. It names the image after the repository. */
@@ -72,7 +72,7 @@ test("The minute before the new name", async () => {
   await assert.rejects(checkProofs("payments", image, lists, github(builtIn("payments"), [])), /no such image/, "a record without its image is nothing that anybody could look at");
 });
 
-test("an app that is unclear in `org` is not looked at, and nothing is held against its image", async () => {
+test("an app that is unclear in `company-org` is not looked at, and nothing is held against its image", async () => {
   const today = { ...lists, homes: new Map([...homes, ["loyalty", { repository: "product-web-loyalty", unclear: "has two repositories" }]]) };
   await assert.rejects(checkProofs("loyalty", image, today, github(builtIn("product-api-loyalty"))), /loyalty has two repositories/);
   assert.equal((await checkProofs("payments", image, today, github(builtIn("product-api-payments")))).why, null, "and every other app goes on");
@@ -82,8 +82,8 @@ test("Built in the repository of another app", async () => {
   for (const [repository, under] of [
     ["refunds", "payments"], ["product-api-refunds", "payments"], ["product-api-refunds", "product-api-payments"], ["product-web-payments", "product-api-payments"], ["app-web-payments", "app-api-payments"], ["app-api-refunds", "app-api-payments"], ["product-api-pay", "payments"], ["product-api-payment", "product-api-payments"],
   ] as const) assert.equal(await why("payments", builtIn(repository, "v1.3.0", under)), "build-record", `${repository}, and it lies under ${under}`);
-  assert.equal(await why("refunds", builtIn("product-api-refunds", "v1.3.0", "refunds")), "build-record", "a new name counts only when `org` says it");
-  for (const name of ["product-api-payments", "practice-app"]) assert.equal(await why(name, builtIn(name)), "name", `${name} is no app in the list of \`org\``);
+  assert.equal(await why("refunds", builtIn("product-api-refunds", "v1.3.0", "refunds")), "build-record", "a new name counts only when `company-org` says it");
+  for (const name of ["product-api-payments", "practice-app"]) assert.equal(await why(name, builtIn(name)), "name", `${name} is no app in the list of \`company-org\``);
 });
 
 test("Somebody takes the old name", async () => {
