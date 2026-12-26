@@ -74,7 +74,7 @@ test("A key in an old commit", async () => {
   assert.equal(world.findings().length, 0, "it stands in the history for good, and the old key opens nothing any more");
 });
 
-/** `org` before the repository of `payments` got its new name, and after it. */
+/** `company-org` before the repository of `payments` got its new name, and after it. */
 const before = lists({ homes: older }), renamed = lists({ homes: new Map([...older, ["payments", { repository: "product-api-payments" }]]) });
 const worldBefore = (): World => Object.assign(new World(), { lists: before });
 const bookOf = (world: World) => readSaid(world.github.issues.find(one => one.title === SAID)!.body);

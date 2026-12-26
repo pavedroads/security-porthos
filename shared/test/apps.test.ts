@@ -18,7 +18,7 @@ product-api-refunds:
 team-checkout: checkout
 `;
 
-test("the list of `org` says which repository an app has, and an image may lie under each name that this repository had", () => {
+test("the list of `company-org` says which repository an app has, and an image may lie under each name that this repository had", () => {
   const homes = readHomes(list);
   assert.deepEqual([...homes], [
     ["payments", { repository: "product-api-payments" }], ["loyalty", { repository: "product-web-loyalty" }], ["ledger", { repository: "ledger" }],

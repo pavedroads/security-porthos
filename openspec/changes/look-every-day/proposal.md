@@ -30,6 +30,6 @@ None. This is the first change.
 - Every release: without "ready" there is no permit for production (`security-guardrails/approval`).
 - Pave asks for the look, starts the daily one and shows what came out (`platform-cli/releases`, `platform-cli/clock`, `platform-cli/portal-pages`).
 - A new base is looked at before it is copied (`platform-images/copies`).
-- It leans on `specs/evidence`, on the card of SEC-04 and the two lists (`security-guardrails/rules`), on the build record and parts list of `platform-workflows/app-build`, and on `platform-agents/upkeep`.
+- It leans on `company-specs/evidence`, on the card of SEC-04 and the two lists (`security-guardrails/rules`), on the build record and parts list of `platform-workflows/app-build`, and on `platform-agents/upkeep`.
 - Since 25 December GitHub trusts `look.yml` on `main` for the App `porthos`.
 - It costs nothing, because GitHub's machines are free for a public repository.

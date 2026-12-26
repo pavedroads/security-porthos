@@ -1,7 +1,7 @@
 # Spec Delta
 
 ## Purpose
-"Ready" is the one thing Porthos signs (`specs/evidence`): we looked at this image, and nothing stops a release. This says when Porthos signs, when not, and what happens when it can't answer.
+"Ready" is the one thing Porthos signs (`company-specs/evidence`): we looked at this image, and nothing stops a release. This says when Porthos signs, when not, and what happens when it can't answer.
 
 ## ADDED Requirements
 

@@ -145,7 +145,7 @@ if (import.meta.main && process.argv[2] === "key") {
   writeFileSync("work/key/key", lock);
 } else if (import.meta.main) {
   const began = process.env["AT"] ?? "", payload = readEvent(), one = oneImage(payload), images = one ? [one] : JSON.parse(process.env["LIST"] || "[]") as Asked[];
-  const open = readFileSync(join(process.env["RUNNER_TEMP"]!, "open"), "utf8"), lists = readLists("security-guardrails", "platform-images", "org"), api = caller(process.env["GH_TOKEN"]!);
+  const open = readFileSync(join(process.env["RUNNER_TEMP"]!, "open"), "utf8"), lists = readLists("security-guardrails", "platform-images", "company-org"), api = caller(process.env["GH_TOKEN"]!);
   console.log("Waiting for the answer of the job that opens the image.");
   const answers: Answer[] = [], end = Date.now() + (one ? 45 : 75) * 60_000; // one end for all: an answer that never comes must not use up the time of the others
   for (const job of one ? ["0"] : JSON.parse(process.env["NUMBERS"] || "[]") as string[]) {
@@ -161,7 +161,7 @@ if (import.meta.main && process.argv[2] === "key") {
   if (token) try {
     const app = caller(token), files = Object.fromEntries(images.map(each => [placeOf(each.name, each.image), each.files ?? []]));
     await sayAll(answers, {
-      lists, results: Object.assign(new Results(app), { handbook: handbookIn("specs"), homes: lists.homes }), now: new Date(), ...(one ? {} : { whole: { at: began } }), files, code, exception: payload.exception,
+      lists, results: Object.assign(new Results(app), { handbook: handbookIn("company-specs"), homes: lists.homes }), now: new Date(), ...(one ? {} : { whole: { at: began } }), files, code, exception: payload.exception,
       signer: { sign: async statement => publish(api, await signStatement(statement)), takeBack: number => takeBack(app, number), there: digest => readyAt(app, digest) },
     });
   } catch { written = false; } // what went wrong is not said here: "a signature could not be taken back" would tell a stranger that there was a no

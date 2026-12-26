@@ -87,7 +87,7 @@ export async function checkProofs(name: string, image: string, lists: Lists, fro
   let about: Buffer | undefined, number: string | undefined;
   for (const type of signers[0]!.types) {
     const missing: Why = type === COPY ? "copy" : type === BUILD_RECORD ? "build-record" : "parts-list";
-    // For GitHub all names of a repository are one. But between the line in `org` and the new name at GitHub lies a minute, and then only the old one gives an answer.
+    // For GitHub all names of a repository are one. But between the line in `company-org` and the new name at GitHub lies a minute, and then only the old one gives an answer.
     const statements = (await Promise.all(signers.map(signer => from.statements(signer.repository, image, type)))).flat();
     if (statements.length === 0) return no(missing);
     for (const { under } of signers) if (!about) { about = await from.image(under, image); proof.under = under; }
